@@ -18,6 +18,9 @@ ENTRY = (
 
 
 def main() -> None:
+    # The gate accepts 1 to 140 characters; fail loudly rather than
+    # hand the judge an invalid line if the entry is ever edited.
+    assert 1 <= len(ENTRY) <= 140, f"entry is {len(ENTRY)} characters"
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     target = output_dir / "entry.txt"
